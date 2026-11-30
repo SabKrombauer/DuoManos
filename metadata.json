@@ -1,0 +1,11 @@
+{
+  "name": "Remix DuoManos",
+  "description": "Plataforma interativa de aprendizado e tradução de Libras (Língua Brasileira de Sinais) com tradutor, trilha de estudos gamificada e reconhecimento de sinais pela câmera.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

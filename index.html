@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>DuoManos</title>
+    <meta property="og:title" content="DuoManos" />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#F66F97" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="DuoManos" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-duomanos.png" />
+    <link rel="icon" type="image/jpeg" href="/assets/aistudio/WhatsApp_Image_2026-11-29_at_13.41.05_3e9c4472.jpeg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = window.localStorage.getItem('duomanos_theme_v1');
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = saved === 'dark' || (saved === 'system' && prefersDark);
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+            document.documentElement.style.colorScheme = 'dark';
+          }
+
+          var w = window.innerWidth;
+          var h = window.innerHeight;
+          var shortSide = Math.min(w, h);
+          var longSide = Math.max(w, h);
+          var ua = navigator.userAgent || '';
+          var platform = navigator.platform || '';
+          var touchPts = navigator.maxTouchPoints || 0;
+          var coarse = window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+          var mobileUA = /Android.*Mobile|iPhone|iPod|Windows Phone|BlackBerry|IEMobile|Opera Mini/i.test(ua);
+          var tabletUA = /iPad|Tablet|PlayBook|Silk/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua)) || (platform === 'MacIntel' && touchPts > 1);
+          var isTouch = coarse || mobileUA || tabletUA;
+          var mode = (shortSide < 550 && (isTouch || longSide <= 960)) || (w < 640 && w <= h)
+            ? 'mobile'
+            : (!isTouch && w >= 1280)
+              ? 'desktop'
+              : 'tablet';
+          document.documentElement.classList.add('is-' + mode);
+          document.documentElement.dataset.layout = mode;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#F6EDDE] text-[#3B1E0E] dark:bg-[#1F1F1F] dark:text-[#F3EFF5] antialiased selection:bg-[#FFD6E3] selection:text-[#3B1E0E] dark:selection:bg-[#8B5D8E] dark:selection:text-white transition-colors duration-200">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
